@@ -1,0 +1,28 @@
+{% extends "archive_base.html" %}
+{% block title %}Index{% endblock %}
+{% block body %}
+<div class="meta-strip">
+  {{ data.pages }} RECORDS · {{ data.assets }} ASSETS · {{ (data.bytes/1048576) | round(1) }} MB BLOB STORE
+</div>
+
+<form action="/archive/{{ pid }}/search" method="get" class="bigsearch">
+  <input type="text" name="q" placeholder="Search records / characters / threads…" autofocus>
+  <button class="btn go" type="submit">⌕ Query</button>
+</form>
+
+{% if not data.groups %}
+  <p class="muted">This containment cell holds no records yet. Run the
+  extraction from the console first.</p>
+{% endif %}
+
+{% for kind, pages in data.groups.items() %}
+<div class="idx-group">
+  <h3>{{ kind | upper }} <span class="muted">({{ pages|length }})</span></h3>
+  <div class="idx-list">
+    {% for p in pages %}
+      <a href="/archive/{{ pid }}/page/{{ p.id }}">{{ p.title }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

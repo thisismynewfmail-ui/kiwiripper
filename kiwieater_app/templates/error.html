@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ code }} :: Containment Error</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='scp.css') }}">
+</head>
+<body>
+<div class="hazard"></div>
+<div class="shell" style="text-align:center;padding-top:80px">
+  <img src="{{ url_for('static', filename='logo.svg') }}" style="width:120px;opacity:.5">
+  <h1 style="letter-spacing:8px;font-weight:400;font-size:72px;margin:10px">{{ code }}</h1>
+  <p class="muted" style="letter-spacing:3px">{{ message }}</p>
+  <a class="btn" href="/" style="margin-top:20px;display:inline-block">⌂ Return to Console</a>
+</div>
+<div class="stamp">SECURE · CONTAIN · PRESERVE</div>
+</body>
+</html>

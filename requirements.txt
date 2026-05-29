@@ -1,0 +1,15 @@
+# KiwiEater — offline wiki archiver
+# Core (required)
+Flask>=3.0
+beautifulsoup4>=4.12
+requests>=2.31
+lxml>=5.0
+
+# Anti-block strategies (strongly recommended)
+cloudscraper>=1.2.71      # heuristic Cloudflare/JS-challenge bypass over plain HTTP
+playwright>=1.40          # real browser engine — solves KiwiFlare PoW & lets you
+                          # click captchas by hand in a visible window.
+                          #   after install run:  python -m playwright install chromium
+
+# Nice-to-have
+Pillow>=10.0              # thumbnail generation for the gallery (optional)

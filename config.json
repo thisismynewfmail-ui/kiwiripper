@@ -1,0 +1,78 @@
+{
+  "host": "127.0.0.1",
+  "port": 7743,
+  "network_access": false,
+  "network_host": "0.0.0.0",
+  "projects_dir": "projects",
+  "open_browser_on_start": true,
+  "branding": {
+    "title": "KiwiEater",
+    "subtitle": "K9 ARCHIVAL DIVISION",
+    "software_name": "S-COM ARCHIVE SUITE",
+    "version_tag": "v2.0",
+    "footer": "SECURE. CONTAIN. PRESERVE.",
+    "accent": "#cfd3d6",
+    "archive_title": "OFFLINE CONTAINMENT ARCHIVE",
+    "archive_subtitle": "Recovered records // read-only mirror"
+  },
+  "crawl_defaults": {
+    "max_pages": 5000,
+    "max_depth": 6,
+    "delay_min": 1.5,
+    "delay_max": 4.0,
+    "page_timeout": 45,
+    "include_images": true,
+    "include_video": true,
+    "max_asset_mb": 64,
+    "same_domain_only": true,
+    "allowed_subdomains": [],
+    "include_patterns": [],
+    "exclude_patterns": [
+      "/login",
+      "/logout",
+      "/register",
+      "/account",
+      "/misc/",
+      "/help/",
+      "?reply=",
+      "/post-thread",
+      "/goto/",
+      "logout",
+      "/lost-password"
+    ],
+    "strip_selectors": [
+      "script",
+      "noscript",
+      "iframe",
+      "ins",
+      ".adsbygoogle",
+      ".message-signature",
+      ".js-historyTarget",
+      "[data-xf-init='ad']",
+      ".p-footer",
+      ".notices"
+    ]
+  },
+  "fetch_strategy": {
+    "order": [
+      "http",
+      "cloudscraper",
+      "browser"
+    ],
+    "use_requests": true,
+    "use_cloudscraper": true,
+    "use_playwright": true,
+    "browser_headless": false,
+    "browser_channel": "chromium",
+    "challenge_wait_seconds": 180,
+    "auto_solve_pow": true,
+    "reuse_cookies": true,
+    "max_retries": 4,
+    "backoff_base": 2.0,
+    "user_agents": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ]
+  }
+}

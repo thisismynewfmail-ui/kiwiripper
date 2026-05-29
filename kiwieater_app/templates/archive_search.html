@@ -1,0 +1,24 @@
+{% extends "archive_base.html" %}
+{% block title %}Search{% endblock %}
+{% block body %}
+<form action="/archive/{{ pid }}/search" method="get" class="bigsearch">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search records…" autofocus>
+  <button class="btn go" type="submit">⌕ Query</button>
+</form>
+
+{% if q %}
+  <div class="meta-strip">{{ results|length }} MATCH(ES) FOR “{{ q }}”</div>
+  {% for r in results %}
+    <div class="sresult">
+      <a href="/archive/{{ pid }}/page/{{ r.id }}">{{ r.title }}</a>
+      <span class="tag">{{ r.kind }}</span>
+      <div class="snip">{{ r.snip | safe }}</div>
+    </div>
+  {% else %}
+    <p class="muted">No records matched.</p>
+  {% endfor %}
+{% else %}
+  <p class="muted">Enter a query to search archived records, character pages,
+  and threads.</p>
+{% endif %}
+{% endblock %}

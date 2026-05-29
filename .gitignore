@@ -1,0 +1,23 @@
+# runtime project data (archives, cookies, logs, blobs)
+projects/
+*.db
+*.db-wal
+*.db-shm
+session.log
+cookies.json
+browser_state.json
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# playwright / browser caches
+.cache/
+ms-playwright/
+
+# os
+.DS_Store
+Thumbs.db

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ branding.software_name }} :: {{ branding.title }}</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='scp.css') }}">
+</head>
+<body data-cfg='{{ config | tojson }}'>
+
+<div class="topbar">
+  <img class="logo" src="{{ url_for('static', filename='logo.svg') }}" alt="SCP"
+       style="width:54px;height:54px" onerror="this.style.display='none'">
+  <div class="title">{{ branding.software_name }}
+    <small>{{ branding.title }} // {{ branding.subtitle }} // {{ branding.version_tag }}</small>
+  </div>
+  <div class="spacer"></div>
+  <div class="badge" id="netBadge">NETWORK: {{ 'LAN' if config.network_access else 'LOOPBACK' }}</div>
+  <div class="badge">BUILD {{ version }}</div>
+</div>
+<div class="hazard"></div>
+
+<div class="shell">
+<div class="grid">
+
+  <!-- ================= LEFT COLUMN ================= -->
+  <div class="col">
+
+    <div class="panel">
+      <h2>New Containment Target</h2>
+      <label>Designation (project name)</label>
+      <input type="text" id="newName" placeholder="e.g. KF Wiki Mirror — Site 19">
+      <label>Source URL</label>
+      <input type="url" id="newUrl" placeholder="https://kiwifarms.st/">
+      <div style="margin-top:12px">
+        <button class="btn go block" id="btnCreate">⊕ Register Target</button>
+      </div>
+      <div class="muted" style="margin-top:8px">A new SQLite containment cell is
+        provisioned. Resume any time — the frontier is persisted.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Containment Cells</h2>
+      <div class="plist" id="projects"><div class="muted">scanning…</div></div>
+      <div style="margin-top:10px">
+        <button class="btn block" id="btnRefresh">↻ Re-scan Cells</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Fetch Strategy // Anti-KiwiFlare</h2>
+      <label class="check"><input type="checkbox" id="fs_use_requests"> Direct HTTP (fast)</label>
+      <label class="check"><input type="checkbox" id="fs_use_cloudscraper"> cloudscraper JS-challenge</label>
+      <label class="check"><input type="checkbox" id="fs_use_playwright"> Real browser (Playwright)</label>
+      <label class="check"><input type="checkbox" id="fs_browser_headless"> Headless browser</label>
+      <label class="check"><input type="checkbox" id="fs_auto_solve_pow"> Auto-solve proof-of-work</label>
+      <label class="check"><input type="checkbox" id="fs_reuse_cookies"> Reuse clearance cookies</label>
+      <label>Challenge wait (seconds)</label>
+      <input type="number" id="fs_challenge_wait_seconds" min="10" max="900">
+      <div class="notice">If KiwiFlare shows a captcha, a real browser window
+        opens — solve it by hand and the crawl resumes automatically. Keep
+        "headless" OFF for manual captchas.</div>
+      <div id="availLine" class="muted" style="margin-top:8px"></div>
+    </div>
+
+  </div>
+
+  <!-- ================= RIGHT COLUMN ================= -->
+  <div class="col">
+
+    <div class="panel">
+      <h2>Operation Status</h2>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+        <div class="ring-wrap"><canvas id="ring" width="180" height="180"></canvas></div>
+        <div style="flex:1;min-width:220px">
+          <div class="statline"><span class="led" id="led"></span>
+            <span id="statusText">IDLE</span></div>
+          <div class="kv">
+            <b>TARGET</b><span id="stTarget">—</span>
+            <b>CURRENT</b><span id="stCurrent" style="word-break:break-all">—</span>
+            <b>PAGES</b><span id="stPages">0</span>
+            <b>ASSETS</b><span id="stAssets">0</span>
+            <b>BLOB SIZE</b><span id="stBytes">0</span>
+            <b>QUEUE</b><span id="stQueue">0</span>
+            <b>ELAPSED</b><span id="stElapsed">0s</span>
+          </div>
+          <div class="bar scan"><i id="prog"></i></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn go" id="btnStart">▶ Begin Extraction</button>
+        <button class="btn danger" id="btnStop">■ Halt</button>
+        <a class="btn" id="btnView" target="_blank">⊞ Open Archive</a>
+      </div>
+      <div id="selInfo" class="muted" style="margin-top:8px">Select or create a containment cell to arm extraction.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Extraction Parameters</h2>
+      <div class="row">
+        <div><label>Max pages</label><input type="number" id="op_max_pages"></div>
+        <div><label>Max depth</label><input type="number" id="op_max_depth"></div>
+      </div>
+      <div class="row">
+        <div><label>Delay min (s)</label><input type="number" step="0.1" id="op_delay_min"></div>
+        <div><label>Delay max (s)</label><input type="number" step="0.1" id="op_delay_max"></div>
+      </div>
+      <div class="row">
+        <div><label>Page timeout (s)</label><input type="number" id="op_page_timeout"></div>
+        <div><label>Max asset (MB)</label><input type="number" id="op_max_asset_mb"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="op_include_images"> Capture images (BLOB)</label>
+      <label class="check"><input type="checkbox" id="op_include_video"> Capture video (BLOB)</label>
+      <label class="check"><input type="checkbox" id="op_same_domain_only"> Same domain + subdomains only</label>
+      <label>Allowed subdomains (comma sep)</label>
+      <input type="text" id="op_allowed_subdomains" placeholder="blank = all subdomains of root">
+      <label>Exclude URL patterns (comma sep)</label>
+      <input type="text" id="op_exclude_patterns">
+      <div class="muted" style="margin-top:6px">Parameters apply to the next
+        Begin/Resume on the selected cell.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Branding &amp; Network</h2>
+      <div class="row">
+        <div><label>Archive heading</label><input type="text" id="br_title"></div>
+        <div><label>Sub-heading</label><input type="text" id="br_subtitle"></div>
+      </div>
+      <label>Archive page title</label>
+      <input type="text" id="br_archive_title">
+      <label>Footer</label>
+      <input type="text" id="br_footer">
+      <label class="check"><input type="checkbox" id="net_access"> Serve over local network (LAN)</label>
+      <div class="row">
+        <div><label>Bind host (LAN)</label><input type="text" id="net_host"></div>
+        <div><label>Port</label><input type="number" id="net_port"></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn block" id="btnSaveCfg">⤓ Commit Configuration</button></div>
+      <div class="muted" style="margin-top:6px">Host/port changes apply on next launch.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Telemetry Feed</h2>
+      <div class="term" id="term"></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div class="stamp">SECURE · CONTAIN · PRESERVE</div>
+<div class="hazard"></div>
+<footer style="text-align:center;padding:18px;color:var(--ink-dim);font-size:11px;letter-spacing:3px">
+  {{ branding.footer }} — {{ branding.software_name }} {{ version }}
+</footer>
+
+<script src="{{ url_for('static', filename='scp.js') }}"></script>
+</body>
+</html>

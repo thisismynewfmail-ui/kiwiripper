@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Archive{% endblock %} :: {{ branding.archive_title }}</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='scp.css') }}">
+</head>
+<body>
+<div class="arc-top">
+  <img src="{{ url_for('static', filename='logo.svg') }}" alt="SCP"
+       style="width:42px;height:42px;color:var(--accent)">
+  <div>
+    <div style="letter-spacing:4px;color:#fff;font-size:18px">{{ branding.archive_title }}</div>
+    <div class="muted" style="letter-spacing:2px">{{ branding.archive_subtitle }} — {{ meta.name or pid }}</div>
+  </div>
+  <div class="spacer" style="flex:1"></div>
+  <nav class="arc-nav">
+    <a href="/archive/{{ pid }}/">▤ Index</a>
+    <a href="/archive/{{ pid }}/gallery">▣ Gallery</a>
+    <a href="/archive/{{ pid }}/search">⌕ Search</a>
+    <a href="/" title="Back to control suite">⌂ Console</a>
+  </nav>
+</div>
+<div class="hazard"></div>
+
+<div class="doc">
+{% block body %}{% endblock %}
+</div>
+
+<div class="stamp">OFFLINE MIRROR · READ-ONLY</div>
+<div class="hazard"></div>
+<footer style="text-align:center;padding:16px;color:var(--ink-dim);font-size:11px;letter-spacing:3px">
+  {{ branding.footer }} — archived containment record
+</footer>
+</body>
+</html>

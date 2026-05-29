@@ -1,0 +1,15 @@
+{% extends "archive_base.html" %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block body %}
+<div class="meta-strip">
+  {{ page.kind | upper }} · DEPTH {{ page.depth }} ·
+  ORIGIN: <span title="{{ page.orig_url }}">{{ page.orig_url[:80] }}</span>
+</div>
+<h1>{{ page.title }}</h1>
+<div class="archive-content">
+  {{ content | safe }}
+</div>
+<div style="margin-top:24px">
+  <a class="btn" href="/archive/{{ pid }}/">▤ Back to Index</a>
+</div>
+{% endblock %}
